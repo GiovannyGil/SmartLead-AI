@@ -1,0 +1,32 @@
+{
+  "name": "smartlead-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma inteligente de prospeccion comercial con IA local",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bootstrap": "node scripts/setup.mjs",
+    "build": "pnpm build:packages && pnpm --filter @smartlead/api build && pnpm --filter @smartlead/web build",
+    "build:packages": "pnpm --filter @smartlead/shared-constants build && pnpm --filter @smartlead/shared-types build && pnpm --filter @smartlead/shared-config build",
+    "dev": "pnpm build:packages && pnpm --parallel --filter @smartlead/api --filter @smartlead/web dev",
+    "dev:api": "pnpm build:packages && pnpm --filter @smartlead/api dev",
+    "dev:web": "pnpm build:packages && pnpm --filter @smartlead/web dev",
+    "dev:worker": "node scripts/run-worker.mjs",
+    "check:services": "node scripts/check-services.mjs",
+    "lint": "pnpm --filter @smartlead/api lint && pnpm --filter @smartlead/web lint",
+    "typecheck": "pnpm build:packages && pnpm --filter @smartlead/shared-constants typecheck && pnpm --filter @smartlead/shared-types typecheck && pnpm --filter @smartlead/shared-config typecheck && pnpm --filter @smartlead/api typecheck && pnpm --filter @smartlead/web typecheck",
+    "test": "pnpm build:packages && pnpm -r --if-present test",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f",
+    "db:generate": "pnpm --filter @smartlead/api prisma:generate",
+    "db:migrate": "pnpm --filter @smartlead/api prisma:migrate",
+    "db:studio": "pnpm --filter @smartlead/api prisma:studio"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
